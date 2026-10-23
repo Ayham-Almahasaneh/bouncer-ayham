@@ -112,6 +112,15 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         super.edit(existing);
         return Response.ok(existing).build();
     }
+    
+    // No @Path here, so this method handles PUT on the root resource 
+     @PUT
+     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
+    @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
+    public Response putRoot() {
+    return Response.status(Response.Status.METHOD_NOT_ALLOWED).build();         
+       }
+    
     @DELETE
     @Path("{id}")
     public void remove(@PathParam("id") Long id) {
