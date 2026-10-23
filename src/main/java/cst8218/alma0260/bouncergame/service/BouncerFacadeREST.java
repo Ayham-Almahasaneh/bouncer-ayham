@@ -13,6 +13,7 @@ import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
@@ -86,7 +87,31 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         super.edit(entity); // save after test the value
         return Response.ok(entity).build();
     }
-
+    
+    @PATCH
+    @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
+    @Path("{id}")
+    @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
+    public Response patch(@PathParam("id") Long id, @Valid Bouncer entity) {
+     Bouncer existing = super.find(id);
+     if(existing == null){
+         //// No Bouncer with this id: 404 Not Found
+                               return Response.status(Response.Status.NOT_FOUND).build();         
+     }
+     
+     // bad request 40o
+      if (entity.getId()!= null && ! entity.getId().equals(id)) {
+            throw new BadRequestException("The id in the body must match the id in the URL");
+        }
+      
+     if (entity.getX() != null) { existing.setX(entity.getX());}
+      if (entity.getY() != null) { existing.setY(entity.getY());}  
+       if (entity.getSize() != null) { existing.setSize(entity.getSize());} 
+        if (entity.getySpeed() != null) { existing.setySpeed(entity.getySpeed());}
+    // to edit parent
+        super.edit(existing);
+        return Response.ok(existing).build();
+    }
     @DELETE
     @Path("{id}")
     public void remove(@PathParam("id") Long id) {
