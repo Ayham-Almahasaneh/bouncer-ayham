@@ -68,70 +68,96 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
     @Path("{id}")
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response edit(@PathParam("id") Long id, @Valid Bouncer entity) {
-        
-        if(super.find(id )==null){
-            
-                      return Response.status(Response.Status.NOT_FOUND).build();         
+
+        if (super.find(id) == null) {
+
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
-        
-         
-        if (entity.getId()!= null && ! entity.getId().equals(id)) {
+
+        if (entity.getId() != null && !entity.getId().equals(id)) {
             throw new BadRequestException("The id in the body must match the id in the URL");
         }
         entity.setId(id);
-        
-        if (entity.getX()== null) {entity.setX(0) ; }
-        if (entity.getY()== null) {entity.setY(0) ; }
-        if (entity.getySpeed()== null) {entity.setySpeed(0) ; }
-        if (entity.getSize()== null) {entity.setSize(Bouncer.INITIAL_SIZE) ; }
+
+        if (entity.getX() == null) {
+            entity.setX(0);
+        }
+        if (entity.getY() == null) {
+            entity.setY(0);
+        }
+        if (entity.getySpeed() == null) {
+            entity.setySpeed(0);
+        }
+        if (entity.getSize() == null) {
+            entity.setSize(Bouncer.INITIAL_SIZE);
+        }
         super.edit(entity); // save after test the value
         return Response.ok(entity).build();
     }
-    
+
     @PATCH
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     @Path("{id}")
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response patch(@PathParam("id") Long id, @Valid Bouncer entity) {
-     Bouncer existing = super.find(id);
-     if(existing == null){
-         //// No Bouncer with this id: 404 Not Found
-                               return Response.status(Response.Status.NOT_FOUND).build();         
-     }
-     
-     // bad request 40o
-      if (entity.getId()!= null && ! entity.getId().equals(id)) {
+        Bouncer existing = super.find(id);
+        if (existing == null) {
+            // No Bouncer with this id: 404 Not Found
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+
+        // bad request 40o
+        if (entity.getId() != null && !entity.getId().equals(id)) {
             throw new BadRequestException("The id in the body must match the id in the URL");
         }
-      
-     if (entity.getX() != null) { existing.setX(entity.getX());}
-      if (entity.getY() != null) { existing.setY(entity.getY());}  
-       if (entity.getSize() != null) { existing.setSize(entity.getSize());} 
-        if (entity.getySpeed() != null) { existing.setySpeed(entity.getySpeed());}
-    // to edit parent
+
+        if (entity.getX() != null) {
+            existing.setX(entity.getX());
+        }
+        if (entity.getY() != null) {
+            existing.setY(entity.getY());
+        }
+        if (entity.getSize() != null) {
+            existing.setSize(entity.getSize());
+        }
+        if (entity.getySpeed() != null) {
+            existing.setySpeed(entity.getySpeed());
+        }
+        // to edit parent
         super.edit(existing);
         return Response.ok(existing).build();
     }
-    
+
     // No @Path here, so this method handles PUT on the root resource 
-     @PUT
-     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
+    @PUT
+    @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     public Response putRoot() {
-    return Response.status(Response.Status.METHOD_NOT_ALLOWED).build();         
-       }
-    
+        return Response.status(Response.Status.METHOD_NOT_ALLOWED).build();
+    }
+
     @DELETE
     @Path("{id}")
-    public void remove(@PathParam("id") Long id) {
-        super.remove(super.find(id));
+    public Response remove(@PathParam("id") Long id) {
+        Bouncer existing = super.find(id);
+        if (existing == null) {
+            // No Bouncer with this id: 404 Not Found
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        super.remove(existing);
+        return Response.noContent().build();
     }
 
     @GET
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public Bouncer find(@PathParam("id") Long id) {
-        return super.find(id);
+    public Response find(@PathParam("id") Long id) {
+        Bouncer existing = super.find(id);
+        if (existing == null) {
+            // No Bouncer with this id: 404 Not Found
+            return Response.status(Response.Status.NOT_FOUND).build();
+        }
+        return Response.ok(existing).build();
     }
 
     @GET
