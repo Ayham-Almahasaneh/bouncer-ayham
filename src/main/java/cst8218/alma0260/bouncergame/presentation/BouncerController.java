@@ -1,3 +1,10 @@
+/**
+ * Named backing bean (@Named, @SessionScoped) for the JSF pages in the
+ * presentation layer. The pages read and write Bouncer data through it
+ * (#{bouncerController...}). It keeps the selected Bouncer and the list
+ * for the current page, and its actions (create, update, destroy)
+ * call BouncerJpaController to save the changes in the database.
+ */ 
 package cst8218.alma0260.bouncergame.presentation;
 
 import cst8218.alma0260.bouncergame.entity.Bouncer;

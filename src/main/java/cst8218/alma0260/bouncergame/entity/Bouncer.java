@@ -1,6 +1,11 @@
-/*
-* Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-* Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+/**
+ * Entity class for one Bouncer (one ball) in the game.
+ * It is in the business layer and is mapped to the BOUNCER table,
+ * so each Bouncer object is one row in the database.
+ * It keeps the ball's size, x, y and ySpeed, the game constants
+ * (frame size, gravity, decay rate, max speed), and validation
+ * limits for each value. It is used by BouncerFacade, AdvanceTime,
+ * the JSF pages and the REST API.
  */
 package cst8218.alma0260.bouncergame.entity;
 
@@ -122,8 +127,13 @@ public class Bouncer implements Serializable {
     
     
 /**
-* Updates the properties to simulate the passing of one unit of time.
-*/
+ * Moves the Bouncer forward by one frame of time. It takes no
+ * parameters and returns nothing. AdvanceTime calls it once every
+ * second. Gravity makes the ball fall faster. When the ball hits the
+ * top or bottom wall, it bounces back and loses speed (DECAY_RATE),
+ * and its position is fixed so it never leaves the frame. A ball
+ * resting on the bottom with zero speed does not move.
+ */
     
     public void timeStep() {
         // If y or ySpeed has no value, do nothing

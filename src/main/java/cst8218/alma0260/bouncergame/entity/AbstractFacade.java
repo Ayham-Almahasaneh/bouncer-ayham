@@ -1,3 +1,11 @@
+/**
+ * Generic base class that holds the common CRUD methods (create,
+ * edit, remove, find, findAll, findRange, count) for any entity
+ * type T. It is abstract because it does not have its own
+ * EntityManager: each subclass, like BouncerFacade, gives it one
+ * through getEntityManager() and tells it which entity class to use.
+ */
+
 package cst8218.alma0260.bouncergame.entity;
 
 import jakarta.persistence.EntityManager;

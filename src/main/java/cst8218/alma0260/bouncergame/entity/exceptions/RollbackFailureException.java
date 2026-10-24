@@ -1,3 +1,6 @@
+/**
+ * BouncerJpaController exceptions
+ */
 package cst8218.alma0260.bouncergame.entity.exceptions;
 
 public class RollbackFailureException extends Exception {

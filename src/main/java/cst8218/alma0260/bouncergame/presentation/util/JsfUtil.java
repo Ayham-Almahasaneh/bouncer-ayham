@@ -1,3 +1,6 @@
+/** Helper methods for the JSF pages: shows success and error messages
+ * on the page and builds lists of items for drop-down menus. */
+
 package cst8218.alma0260.bouncergame.presentation.util;
 
 import java.util.List;

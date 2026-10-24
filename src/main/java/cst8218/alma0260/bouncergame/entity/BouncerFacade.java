@@ -1,6 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/J2EE/EJB40/StatelessEjbClass.java to edit this template
+/**
+ * Stateless session bean (EJB) that gives CRUD operations for
+ * Bouncer entities. It extends AbstractFacade and passes it
+ * Bouncer.class, so all the create, edit, remove, find and count
+ * methods work on Bouncers. The container injects the
+ * EntityManager for my_persistence_unit, which connects it to the
+ * database, and manages the transactions. AdvanceTime uses it to
+ * load and save the Bouncers every second.
  */
 package cst8218.alma0260.bouncergame.entity;
 

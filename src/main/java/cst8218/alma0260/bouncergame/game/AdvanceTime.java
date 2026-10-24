@@ -1,6 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/J2EE/EJB40/SingletonEjbClass.java to edit this template
+/**
+ * Singleton session bean (EJB) that runs the game clock.
+ * @Startup makes the container create it when the application is
+ * deployed, so the game starts by itself. @Singleton means there is
+ * only one game clock for the whole application. It uses the
+ * injected BouncerFacade to move every Bouncer once each second and
+ * save the new values in the database. It is in the business layer.
  */
 package cst8218.alma0260.bouncergame.game;
 
@@ -26,6 +30,12 @@ public class AdvanceTime {
     private BouncerFacade bouncerFacade;
     private List<Bouncer> bouncers;
 
+   /**
+ * Runs automatically every second because of @Schedule. It loads all
+ * Bouncers from the database with findAll(), calls timeStep() on each
+ * one to move it by one frame, and saves it back with edit().
+ */
+    
     @Schedule(hour = "*", minute = "*", second = "*", persistent = false)
     public void simulateTimeStep() {
         //update all the Bouncers and save changes to the database

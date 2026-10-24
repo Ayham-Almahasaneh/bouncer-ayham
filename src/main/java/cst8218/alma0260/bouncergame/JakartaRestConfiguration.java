@@ -1,3 +1,5 @@
+/** Turns on Jakarta REST for this application. @ApplicationPath("resources")
+ * makes every REST URL start with /resources. */
 package cst8218.alma0260.bouncergame;
 
 import jakarta.ws.rs.ApplicationPath;

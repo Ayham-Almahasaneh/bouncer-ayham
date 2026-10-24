@@ -1,3 +1,5 @@
+/** Splits the Bouncer list into pages of 10 rows for List.xhtml,
+ * and keeps track of the current page for the Next and Previous links. */
 package cst8218.alma0260.bouncergame.presentation.util;
 
 import jakarta.faces.model.DataModel;

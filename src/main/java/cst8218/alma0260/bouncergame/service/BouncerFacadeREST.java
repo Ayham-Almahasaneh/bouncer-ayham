@@ -1,6 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+/**
+ * The RESTful API for Bouncers. It is a stateless EJB in the business
+ * layer that clients (like Postman) call directly with HTTP, without the
+ * JSF pages. Its root URL is
+ * /resources/cst8218.alma0260.bouncergame.entity.bouncer and it reads
+ * and sends Bouncers as JSON or XML. It extends AbstractFacade, so it
+ * can create, read, update and delete Bouncers in the database, and
+ * every method returns a suitable HTTP status code.
  */
 package cst8218.alma0260.bouncergame.service;
 
@@ -46,7 +51,14 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return em;
     }
 
-    // Different name because the inherited create method returns void.
+    /**
+     * POST on the root: creates a new Bouncer from the request body. The body
+     * must not have an id, because the database makes it; if it has one, or if
+     * a value is out of range, the answer is 400 Bad Request. If size is
+     * missing it gets INITIAL_SIZE. On success it returns 201 Created with the
+     * new Bouncer (with its new id) in the body and its URL in the Location
+     * header.
+     */
     @POST
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
@@ -63,6 +75,13 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return Response.created(location).entity(entity).build();
     }
 
+    /**
+     * PUT on /{id}: replaces the whole Bouncer that has this id. 404 Not Found
+     * if no Bouncer has this id. 400 Bad Request if the body has a different
+     * id, or a value is out of range. Fields that are not sent do not keep
+     * their old value; they get a default (size = INITIAL_SIZE, x, y and ySpeed
+     * = 0). Returns 200 OK with the saved Bouncer.
+     */
     @PUT
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     @Path("{id}")
@@ -95,6 +114,12 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return Response.ok(entity).build();
     }
 
+    /**
+     * PATCH on /{id}: changes only the fields that are sent (not null) and
+     * keeps the old values of all the other fields. 404 if the id is not in the
+     * database, 400 if the body id does not match the URL id or a value is out
+     * of range. Returns 200 OK with the updated Bouncer.
+     */
     @PATCH
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     @Path("{id}")
@@ -128,7 +153,11 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return Response.ok(existing).build();
     }
 
-    // No @Path here, so this method handles PUT on the root resource 
+    /**
+     * PUT on the root resource is not allowed. Replacing the whole Bouncer
+     * table in one request is not safe, so this method always returns 405
+     * Method Not Allowed.
+     */
     @PUT
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
@@ -136,6 +165,11 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return Response.status(Response.Status.METHOD_NOT_ALLOWED).build();
     }
 
+    /**
+     * DELETE on /{id}: deletes the Bouncer with this id and returns 204 No
+     * Content, because the delete worked and there is nothing left to send
+     * back. Returns 404 Not Found if no Bouncer has this id.
+     */
     @DELETE
     @Path("{id}")
     public Response remove(@PathParam("id") Long id) {
@@ -148,6 +182,10 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return Response.noContent().build();
     }
 
+    /**
+     * GET on /{id}: returns the one Bouncer that has this id as JSON or XML
+     * with 200 OK, or 404 Not Found if there is no Bouncer with this id.
+     */
     @GET
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
@@ -160,6 +198,10 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return Response.ok(existing).build();
     }
 
+    /**
+     * GET on the root resource: returns all the Bouncers in the database as a
+     * list in JSON or XML, with 200 OK.
+     */
     @GET
     @Override
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
@@ -167,6 +209,11 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return super.findAll();
     }
 
+    /**
+     * GET on /{from}/{to}: returns a page of Bouncers, from row number {from}
+     * to row number {to} in the list (not by id). The server answers 200 OK
+     * with the list as JSON or XML.
+     */
     @GET
     @Path("{from}/{to}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
@@ -174,6 +221,11 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
         return super.findRange(new int[]{from, to});
     }
 
+    /**
+     * GET on /count: returns how many Bouncers are in the database, as plain
+     * text with 200 OK. This is the resource the specification asks for to
+     * count the sprites.
+     */
     @GET
     @Path("count")
     @Produces(MediaType.TEXT_PLAIN)
