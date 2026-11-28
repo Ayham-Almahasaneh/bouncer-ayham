@@ -42,22 +42,24 @@ public class Bouncer implements Serializable {
      * can tell when a field was not sent
      *
      */
-    @Max(MAX_SPEED)
-    @Min(-MAX_SPEED)// FOR DEFFRENT DIRECTION
+    @Max(value = MAX_SPEED, message = "ySpeed must be between -100 and 100")
+    @Min(value = -MAX_SPEED, message = "ySpeed must be between -100 and 100")// FOR DEFFRENT DIRECTION
     private Integer ySpeed;
 
-    @Max(FRAME_HEIGHT)
-    @Min(0)
+    @Max(value = FRAME_HEIGHT, message = "y must be between 0 and 500")
+    @Min(value = 0, message = "y must be between 0 and 500")
     private Integer y;
-    @Max(FRAME_WIDTH)
-    @Min(0)
+    
+    @Max(value = FRAME_WIDTH, message = "x must be between 0 and 500")
+    @Min(value = 0, message = "x must be between 0 and 500")
     private Integer x;
-    @Min(1)
-    @Max(FRAME_WIDTH)
+    
     /**
      * Size of the ball in pixels; it cannot be smaller than 1 or bigger than
      * the frame *
      */
+    @Min(value = 1, message = "size must be between 1 and 500")
+    @Max(value = FRAME_WIDTH, message = "size must be between 1 and 500")
     private Integer size;
 
     public Integer getySpeed() {
@@ -114,10 +116,7 @@ public class Bouncer implements Serializable {
             return false;
         }
         Bouncer other = (Bouncer) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
+        return !((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id)));
     }
 
     @Override
