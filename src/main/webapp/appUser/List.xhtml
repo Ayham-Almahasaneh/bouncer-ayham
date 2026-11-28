@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!-- User admin: list of all accounts (AdmGroup only, see web.xml). Re-used from Lab 4. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" template="/template.xhtml">
+    <ui:define name="title">Users</ui:define>
+    <ui:define name="body">
+        <h:messages infoStyle="color: green" errorStyle="color: red"/>
+        <h:form id="userList">
+            <h:commandButton id="create" value="Create user" action="#{appUserController.prepareCreate}"/>
+            <h:dataTable id="users" value="#{appUserController.items}" var="user" border="1">
+                <h:column><f:facet name="header">ID</f:facet><h:outputText value="#{user.id}"/></h:column>
+                <h:column><f:facet name="header">Login name</f:facet><h:outputText value="#{user.userid}"/></h:column>
+                <h:column><f:facet name="header">Group name</f:facet><h:outputText value="#{user.groupname}"/></h:column>
+                <h:column><f:facet name="header">Actions</f:facet>
+                    <h:commandButton value="View" action="#{appUserController.prepareView(user)}"/>
+                    <h:commandButton value="Edit" action="#{appUserController.prepareEdit(user)}"/>
+                    <h:commandButton value="Delete" action="#{appUserController.destroy(user)}" onclick="return confirm('Delete this user?');"/>
+                </h:column>
+            </h:dataTable>
+            <br/>
+            <h:link outcome="/index" value="Index"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

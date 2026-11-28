@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Persistence unit for the whole application (Bouncer and AppUser tables).
+  Assignment 2 change: it uses java:comp/DefaultDataSource, the Derby (Java DB)
+  database that comes inside GlassFish, so no MySQL/MariaDB driver and no
+  glassfish-resources.xml are needed on the marker's computer.
+  drop-and-create: every deploy starts with empty tables; StartupData then
+  adds test Bouncers and test users.
+-->
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
-      
-    <!-- Define Persistence Unit -->
-      
     <persistence-unit name="my_persistence_unit" transaction-type="JTA">
-            
-        <jta-data-source>java:app/jdbc/BouncerDB</jta-data-source>
-            
+        <jta-data-source>java:comp/DefaultDataSource</jta-data-source>
         <exclude-unlisted-classes>false</exclude-unlisted-classes>
-                
         <properties>
-                        
-            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
-                    
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
         </properties>
-          
     </persistence-unit>
-    
 </persistence>

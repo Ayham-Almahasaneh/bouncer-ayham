@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!-- User admin: edit an account. An empty password keeps the old hash. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" template="/template.xhtml">
+    <ui:define name="title">Edit user</ui:define>
+    <ui:define name="body">
+        <h:messages infoStyle="color: green" errorStyle="color: red"/>
+        <h:form id="userForm">
+            <h:panelGrid columns="2">
+                <h:outputLabel for="userid" value="Login name"/>
+                <h:inputText id="userid" value="#{appUserController.selected.userid}" required="true" maxlength="100"/>
+                <h:outputLabel for="password" value="New password (leave empty to keep current)"/>
+                <h:inputSecret id="password" value="#{appUserController.selected.passwordEntry}" required="false" redisplay="false"/>
+                <h:outputLabel for="groupname" value="Group name"/>
+                <h:selectOneMenu id="groupname" value="#{appUserController.selected.groupname}" required="true">
+                    <f:selectItems value="#{appUserController.groups}"/>
+                </h:selectOneMenu>
+            </h:panelGrid>
+            <h:commandButton value="Save" action="#{appUserController.update}"/>
+            <h:commandButton value="Cancel" action="#{appUserController.prepareList}" immediate="true"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

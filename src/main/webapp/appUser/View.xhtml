@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!-- User admin: show one account (the hash is never shown). -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" template="/template.xhtml">
+    <ui:define name="title">User details</ui:define>
+    <ui:define name="body">
+        <h:messages infoStyle="color: green" errorStyle="color: red"/>
+        <h:panelGrid columns="2">
+            <h:outputText value="ID"/><h:outputText value="#{appUserController.selected.id}"/>
+            <h:outputText value="Login name"/><h:outputText value="#{appUserController.selected.userid}"/>
+            <h:outputText value="Group name"/><h:outputText value="#{appUserController.selected.groupname}"/>
+        </h:panelGrid>
+        <h:form>
+            <h:commandButton value="Edit" action="#{appUserController.prepareEdit(appUserController.selected)}"/>
+            <h:commandButton value="Back to list" action="#{appUserController.prepareList}"/>
+        </h:form>
+    </ui:define>
+</ui:composition>

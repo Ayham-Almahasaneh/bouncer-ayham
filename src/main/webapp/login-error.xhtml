@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+  Error page for FORM authentication: GlassFish shows it when the user
+  name or password is wrong (errorPage = "/faces/login-error.xhtml" in
+  JakartaRestConfiguration.java). Same file name as the Week 9 lecture.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+    <h:head><title>Login failed</title></h:head>
+    <h:body>
+        <h1>Login failed</h1>
+        <p>Wrong user name or password.</p>
+        <a href="#{request.contextPath}/faces/login.xhtml">Try again</a> |
+        <h:link outcome="/index" value="Back to the home page"/>
+    </h:body>
+</html>
