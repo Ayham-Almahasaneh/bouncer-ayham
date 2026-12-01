@@ -21,10 +21,14 @@ import jakarta.ejb.Startup;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
+// @Startup: created when the app is deployed, not on first use.
+// @Singleton: only one instance, so the data is added only once.
 @Startup
 @Singleton
 public class StartupData {
 
+    // unitName must match <persistence-unit name> in persistence.xml.
+    // The container gives the EntityManager and the transaction.
     @PersistenceContext(unitName = "my_persistence_unit")
     private EntityManager em;
 
@@ -46,6 +50,7 @@ public class StartupData {
         }
     }
 
+    /** Saves one test user; the plain password is turned into a hash. */
     private void addUser(String userid, String password, String group) {
         AppUser user = new AppUser();
         user.setUserid(userid);
@@ -54,6 +59,7 @@ public class StartupData {
         em.persist(user);
     }
 
+    /** Saves one test Bouncer with these values. */
     private void addBouncer(int x, int y, int size, int ySpeed) {
         Bouncer bouncer = new Bouncer();
         bouncer.setX(x);

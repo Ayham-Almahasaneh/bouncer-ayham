@@ -27,6 +27,12 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collections;
 
+// @Entity: JPA maps this class to a table; one object = one row.
+// @Table: the table name APPUSER is used by callerQuery/groupsQuery in
+//   JakartaRestConfiguration; the unique constraint stops two users from
+//   having the same login name.
+// @Access(FIELD): JPA reads and writes the fields directly, not the
+//   getters. Important, because getPasswordEntry() returns "" on purpose.
 @Entity
 @Table(name = "APPUSER", uniqueConstraints = @UniqueConstraint(name = "UK_APPUSER_USERID", columnNames = "userid"))
 @Access(AccessType.FIELD)
@@ -40,40 +46,50 @@ public class AppUser implements Serializable {
     public static final String API_GROUP = "APIGroup";
     public static final String OTHER_GROUP = "OtherGroup";
 
+    // Primary key. IDENTITY = the database makes the number, so a new user
+    // has id null until it is saved.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Login name. Column "userid" is the ? in callerQuery and groupsQuery.
     @NotBlank(message = "Login name is required")
     @Size(max = 100, message = "Login name must be at most 100 characters")
     @Column(name = "userid", nullable = false, length = 100)
     private String userid;
 
-    // Holds the HASH only. 512 characters is enough for PBKDF2 output.
+    // Holds the HASH only (column password_entry, read by callerQuery). 512 characters is enough for PBKDF2 output.
     @Size(max = 512)
     @Column(name = "password_entry", nullable = false, length = 512)
     private String passwordEntry;
 
+    // Group = role. Column "groupname" is read by groupsQuery; the value is
+    // one of the four constants above.
     @NotBlank(message = "Group is required")
     @Size(max = 100)
     @Column(name = "groupname", nullable = false, length = 100)
     private String groupname;
 
+    /** Empty constructor: JPA needs it to build objects from table rows. */
     public AppUser() {
     }
 
+    /** The database id (primary key). */
     public Long getId() {
         return id;
     }
 
+    /** Sets the id; normally only JPA does this. */
     public void setId(Long id) {
         this.id = id;
     }
 
+    /** The login name. */
     public String getUserid() {
         return userid;
     }
 
+    /** Sets the login name (from the Create/Edit form). */
     public void setUserid(String userid) {
         this.userid = userid;
     }
@@ -106,19 +122,23 @@ public class AppUser implements Serializable {
         }
     }
 
+    /** The group, e.g. AdmGroup. */
     public String getGroupname() {
         return groupname;
     }
 
+    /** Sets the group (from the drop-down list in the form). */
     public void setGroupname(String groupname) {
         this.groupname = groupname;
     }
 
+    /** Hash based on the id, so it agrees with equals(). */
     @Override
     public int hashCode() {
         return id == null ? 0 : id.hashCode();
     }
 
+    /** Two AppUser objects are the same user if they have the same id. */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -131,6 +151,7 @@ public class AppUser implements Serializable {
         return id != null && id.equals(other.id);
     }
 
+    /** Short text for logs; never shows the password hash. */
     @Override
     public String toString() {
         return "AppUser[id=" + id + "]";

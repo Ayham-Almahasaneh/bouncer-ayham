@@ -7,7 +7,10 @@
   identity store returns from APPUSER.groupname (same name on both sides).
 -->
 <glassfish-web-app error-url="">
+  <!-- First part of every URL: http://localhost:8080/bouncer-ayham/... -->
   <context-root>/bouncer-ayham</context-root>
+  <!-- Each mapping: role-name (from web.xml) = group-name (value in
+       APPUSER.groupname, returned by groupsQuery). -->
   <security-role-mapping>
     <role-name>JSFGroup</role-name>
     <group-name>JSFGroup</group-name>
@@ -20,7 +23,9 @@
     <role-name>AdmGroup</role-name>
     <group-name>AdmGroup</group-name>
   </security-role-mapping>
+  <!-- NetBeans default: load the server's libraries before the app's. -->
   <class-loader delegate="true"/>
+  <!-- NetBeans default for JSP; not used, the app has no JSP pages. -->
   <jsp-config>
     <property name="keepgenerated" value="true">
       <description>Keep a copy of the generated servlet class' java code.</description>

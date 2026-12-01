@@ -53,16 +53,32 @@ import jakarta.ws.rs.core.Application;
  *                 loginPage = "/faces/login.xhtml",
  *                 errorPage = "/faces/login-error.xhtml"))
  */
+// HOW the user proves who they are: every request carries the header
+// "Authorization: Basic base64(user:password)". realmName is only the
+// name shown in the browser's login pop-up.
 @BasicAuthenticationMechanismDefinition(realmName = "bouncerRealm")
+// WHERE the user name and password are checked: in the database.
 @DatabaseIdentityStoreDefinition(
+        // Same JNDI name as <jta-data-source> in persistence.xml (one database).
         dataSourceLookup = "java:comp/DefaultDataSource",
+        // ? = the user name typed. Returns the stored hash. APPUSER, password_entry
+        // and userid must match @Table and @Column names in AppUser.
         callerQuery = "select password_entry from APPUSER where userid = ?",
+        // Returns the user's group, e.g. AdmGroup. It must match a role name
+        // in web.xml, glassfish-web.xml and @RolesAllowed.
         groupsQuery = "select groupname from APPUSER where userid = ?",
+        // Same algorithm AppUser.setPasswordEntry uses to make the hash,
+        // so GlassFish can verify the typed password against it.
         hashAlgorithm = Pbkdf2PasswordHash.class,
+        // Order if there are several identity stores (lower number runs first).
         priority = 10
 )
+// @Named + @ApplicationScoped: makes this class a CDI bean that is created
+// once at start-up, so the container reads the security annotations above.
 @Named
 @ApplicationScoped
+// Base of every REST URL: /bouncer-ayham/resources/...
+// Must match <url-pattern>/resources/*</url-pattern> of Rule 3 in web.xml.
 @ApplicationPath("resources")
 public class JakartaRestConfiguration extends Application {
 

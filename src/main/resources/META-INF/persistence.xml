@@ -8,10 +8,18 @@
   adds test Bouncers and test users.
 -->
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <!-- name: must match unitName in @PersistenceContext / @PersistenceUnit
+         (StartupData, AppUserController, BouncerFacadeREST, BouncerFacade).
+         JTA: GlassFish starts and commits the transactions. -->
     <persistence-unit name="my_persistence_unit" transaction-type="JTA">
+        <!-- The built-in Derby database. Same JNDI name as dataSourceLookup in
+             JakartaRestConfiguration, so login and data use one database. -->
         <jta-data-source>java:comp/DefaultDataSource</jta-data-source>
+        <!-- false: every @Entity class (Bouncer, AppUser) is included automatically. -->
         <exclude-unlisted-classes>false</exclude-unlisted-classes>
         <properties>
+            <!-- drop-and-create: on each deploy delete the tables and make them again
+                 from the entities (BOUNCER, APPUSER). StartupData then fills them. -->
             <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
         </properties>
     </persistence-unit>

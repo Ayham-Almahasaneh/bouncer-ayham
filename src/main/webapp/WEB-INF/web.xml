@@ -15,28 +15,37 @@
   cannot be downloaded without the /faces prefix either.
 -->
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    <!-- Development stage: JSF shows detailed error messages on the page. -->
     <context-param>
         <param-name>jakarta.faces.PROJECT_STAGE</param-name>
         <param-value>Development</param-value>
     </context-param>
+    <!-- FacesServlet: the JSF engine that turns .xhtml pages into HTML. -->
     <servlet>
         <servlet-name>Faces Servlet</servlet-name>
         <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
         <load-on-startup>1</load-on-startup>
     </servlet>
+    <!-- Only URLs that start with /faces/ go through JSF. -->
     <servlet-mapping>
         <servlet-name>Faces Servlet</servlet-name>
         <url-pattern>/faces/*</url-pattern>
     </servlet-mapping>
+    <!-- A session (e.g. the session-scoped controllers) ends after 30 idle minutes. -->
     <session-config>
         <session-timeout>
             30
         </session-timeout>
     </session-config>
+    <!-- Page shown when the user opens only http://localhost:8080/bouncer-ayham/ -->
     <welcome-file-list>
         <welcome-file>faces/index.xhtml</welcome-file>
     </welcome-file-list>
 
+    <!-- Each security-constraint answers two questions:
+           web-resource-collection = WHICH URLs (relative to /bouncer-ayham)
+           auth-constraint         = WHO may open them (role names)
+         A URL that is not listed in any rule is open to everyone. -->
     <!-- Rule 1: the folder of CRUD JSF pages for Bouncers -->
     <security-constraint>
         <display-name>Bouncer JSF pages</display-name>
@@ -77,6 +86,12 @@
         </auth-constraint>
     </security-constraint>
 
+    <!-- security-role: declares every role name used in the rules above.
+         The same names must appear in glassfish-web.xml, in @RolesAllowed
+         (BouncerFacadeREST) and in APPUSER.groupname. OtherGroup is not
+         declared because no rule lets it in. -->
+    <!-- No <login-config> here: the login method (Basic) is set by
+         @BasicAuthenticationMechanismDefinition in JakartaRestConfiguration. -->
     <security-role>
         <role-name>JSFGroup</role-name>
     </security-role>

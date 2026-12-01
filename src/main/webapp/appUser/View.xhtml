@@ -4,6 +4,7 @@
     <ui:define name="title">User details</ui:define>
     <ui:define name="body">
         <h:messages infoStyle="color: green" errorStyle="color: red"/>
+        <!-- Read-only details of the selected user; no password field. -->
         <h:panelGrid columns="2">
             <h:outputText value="ID"/><h:outputText value="#{appUserController.selected.id}"/>
             <h:outputText value="Login name"/><h:outputText value="#{appUserController.selected.userid}"/>

@@ -49,18 +49,25 @@ import java.util.List;
  *
  * @author ayham
  */
+// @Stateless: an EJB; the container gives each call a transaction.
+// @RolesAllowed: only these roles may call ANY method (else 403).
+// @Path: URL after /resources, so the root is
+//   /bouncer-ayham/resources/cst8218.alma0260.bouncergame.entity.bouncer
 @Stateless
 @RolesAllowed({"APIGroup", "AdmGroup"})
 @Path("cst8218.alma0260.bouncergame.entity.bouncer")
 public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
 
+    // unitName must match <persistence-unit name> in persistence.xml.
     @PersistenceContext(unitName = "my_persistence_unit")
     private EntityManager em;
 
+    /** Tells AbstractFacade that this facade works with Bouncer objects. */
     public BouncerFacadeREST() {
         super(Bouncer.class);
     }
 
+    /** Gives AbstractFacade the injected EntityManager. */
     @Override
     protected EntityManager getEntityManager() {
         return em;
@@ -146,7 +153,7 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
 
-        // bad request 40o
+        // Body id differs from URL id: 400 Bad Request
         if (entity.getId() != null && !entity.getId().equals(id)) {
             throw new BadRequestException("The id in the body must match the id in the URL");
         }

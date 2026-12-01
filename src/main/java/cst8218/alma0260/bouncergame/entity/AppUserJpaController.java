@@ -15,14 +15,19 @@ import java.util.List;
 
 public class AppUserJpaController {
 
+    // utx: the container's transaction (begin/commit/rollback).
+    // emf: makes EntityManagers for my_persistence_unit.
+    // Both are injected into AppUserController and passed in here.
     private final UserTransaction utx;
     private final EntityManagerFactory emf;
 
+    /** Keeps the transaction and the factory that the controller gives us. */
     public AppUserJpaController(UserTransaction utx, EntityManagerFactory emf) {
         this.utx = utx;
         this.emf = emf;
     }
 
+    /** A new EntityManager for each call; the caller must close it. */
     public EntityManager getEntityManager() {
         return emf.createEntityManager();
     }
@@ -87,6 +92,7 @@ public class AppUserJpaController {
         });
     }
 
+    /** Reads one user by id (null if not found). Read only: no transaction. */
     public AppUser findAppUser(Long id) {
         EntityManager em = getEntityManager();
         try {
@@ -96,6 +102,7 @@ public class AppUserJpaController {
         }
     }
 
+    /** Reads all users, ordered by id, for the List page. */
     public List<AppUser> findAppUserEntities() {
         EntityManager em = getEntityManager();
         try {

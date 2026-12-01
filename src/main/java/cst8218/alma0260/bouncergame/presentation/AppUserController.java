@@ -22,13 +22,19 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+// @Named("appUserController"): the name the XHTML pages use in EL,
+//   e.g. appUserController.items in appUser/List.xhtml.
+// @SessionScoped: one bean per logged-in admin, kept between pages, so
+//   the selected user survives the redirect. Needs Serializable.
 @Named("appUserController")
 @SessionScoped
 public class AppUserController implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    // Writes errors to the GlassFish server log.
     private static final Logger LOG = Logger.getLogger(AppUserController.class.getName());
 
+    // The container injects its JTA transaction here.
     @Resource
     private UserTransaction utx;
 
@@ -36,8 +42,10 @@ public class AppUserController implements Serializable {
     @PersistenceUnit(unitName = "my_persistence_unit")
     private EntityManagerFactory emf;
 
+    // The user currently shown on the Create/Edit/View page.
     private AppUser selected;
 
+    /** Makes the data access helper with the injected transaction and factory. */
     private AppUserJpaController jpa() {
         return new AppUserJpaController(utx, emf);
     }
@@ -60,21 +68,25 @@ public class AppUserController implements Serializable {
         return jpa().findAppUserEntities();
     }
 
+    /** Clears the selection and goes to the List page. */
     public String prepareList() {
         selected = null;
         return go("List");
     }
 
+    /** Starts with an empty user and goes to the Create page. */
     public String prepareCreate() {
         selected = new AppUser();
         return go("Create");
     }
 
+    /** Reloads the user from the database and opens Edit (List if it was deleted). */
     public String prepareEdit(AppUser user) {
         selected = jpa().findAppUser(user.getId());
         return selected == null ? prepareList() : go("Edit");
     }
 
+    /** Reloads the user from the database and opens View (List if it was deleted). */
     public String prepareView(AppUser user) {
         selected = jpa().findAppUser(user.getId());
         return selected == null ? prepareList() : go("View");

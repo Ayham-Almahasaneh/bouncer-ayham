@@ -3,19 +3,23 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" template="/template.xhtml">
     <ui:define name="title">Edit user</ui:define>
     <ui:define name="body">
+        <!-- Shows the green/red messages from AppUserController (created, error...). -->
         <h:messages infoStyle="color: green" errorStyle="color: red"/>
         <h:form id="userForm">
             <h:panelGrid columns="2">
                 <h:outputLabel for="userid" value="Login name"/>
                 <h:inputText id="userid" value="#{appUserController.selected.userid}" required="true" maxlength="100"/>
                 <h:outputLabel for="password" value="New password (leave empty to keep current)"/>
+                <!-- Not required: empty means setPasswordEntry keeps the old hash. -->
                 <h:inputSecret id="password" value="#{appUserController.selected.passwordEntry}" required="false" redisplay="false"/>
                 <h:outputLabel for="groupname" value="Group name"/>
+                <!-- Drop-down with the 4 groups from getGroups(). -->
                 <h:selectOneMenu id="groupname" value="#{appUserController.selected.groupname}" required="true">
                     <f:selectItems value="#{appUserController.groups}"/>
                 </h:selectOneMenu>
             </h:panelGrid>
             <h:commandButton value="Save" action="#{appUserController.update}"/>
+            <!-- immediate: Cancel skips validation. -->
             <h:commandButton value="Cancel" action="#{appUserController.prepareList}" immediate="true"/>
         </h:form>
     </ui:define>

@@ -19,6 +19,7 @@
     <h:head><title>Login</title></h:head>
     <h:body>
         <h1>Login</h1>
+        <!-- Plain HTML form: sends j_username and j_password to j_security_check. -->
         <form method="post" action="#{request.contextPath}/j_security_check">
             <p>User name: <input type="text" name="j_username"/></p>
             <p>Password: <input type="password" name="j_password"/></p>
