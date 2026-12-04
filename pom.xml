@@ -10,14 +10,41 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jakartaee>10.0.0</jakartaee>
+        <!-- Assignment 2 testing (Sabit): versions of the test libraries. -->
+        <junit.version>5.10.2</junit.version>
+        <selenium.version>4.27.0</selenium.version>
+        <!-- Selenium tests need the app running on GlassFish and Chrome, so they
+             are OFF by default (Clean and Build never fails on another machine).
+             Turn them on with: mvn test -Dselenium=true -Dtest=BouncerJsfSeleniumTest -->
+        <selenium>false</selenium>
+        <!-- Where the Selenium tests find the deployed application. -->
+        <app.url>http://localhost:8080/bouncer-ayham</app.url>
+        <!-- true = Chrome runs without a window (useful on a server). -->
+        <headless>false</headless>
     </properties>
-    
+
     <dependencies>
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-api</artifactId>
             <version>${jakartaee}</version>
             <scope>provided</scope>
+        </dependency>
+        <!-- JUnit 5: runs the unit tests (BouncerTest) and the Selenium tests.
+             scope test = only used for tests, not put in the .war file. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Selenium: controls a real Chrome browser for the JSF page tests.
+             Selenium Manager (inside it) downloads the right chromedriver. -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
     
@@ -36,6 +63,22 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.3.2</version>
+            </plugin>
+            <!-- Surefire runs the tests during "Test" and "Clean and Build".
+                 A recent version is needed to find JUnit 5 tests. The three
+                 properties are passed to the test JVM so the Selenium test
+                 can read them with System.getProperty(...). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <selenium>${selenium}</selenium>
+                        <app.url>${app.url}</app.url>
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
+                </configuration>
             </plugin>
         </plugins>
     </build>

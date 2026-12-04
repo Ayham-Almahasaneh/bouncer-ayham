@@ -10,6 +10,7 @@
 package cst8218.alma0260.bouncergame.service;
 
 import cst8218.alma0260.bouncergame.entity.Bouncer;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -32,20 +33,41 @@ import java.net.URI;
 import java.util.List;
 
 /**
+ * SECURITY (Assignment 2, from the Week 9 Security lecture, slides 30-33):
+ * The annotation @RolesAllowed({"APIGroup", "AdmGroup"}) protects every method of this
+ * EJB at the business layer. This is a second lock behind web.xml:
+ *   - web.xml checks the URL /resources/* (outer door),
+ *   - RolesAllowed checks the Java method itself (inner door), so even
+ *     code that reaches this EJB without the URL cannot use it.
+ * Concrete results (tested in Postman):
+ *   apiuser/api123 (APIGroup)  -> 200
+ *   admin/admin123 (AdmGroup)  -> 200
+ *   jsfuser/jsf123 (JSFGroup)  -> 403 Forbidden
+ *   no login                   -> 401 Unauthorized
+ * The names must match exactly the role names in web.xml and
+ * glassfish-web.xml (same spelling, same capital letters).
  *
  * @author ayham
  */
+// @Stateless: an EJB; the container gives each call a transaction.
+// @RolesAllowed: only these roles may call ANY method (else 403).
+// @Path: URL after /resources, so the root is
+//   /bouncer-ayham/resources/cst8218.alma0260.bouncergame.entity.bouncer
 @Stateless
+@RolesAllowed({"APIGroup", "AdmGroup"})
 @Path("cst8218.alma0260.bouncergame.entity.bouncer")
 public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
 
+    // unitName must match <persistence-unit name> in persistence.xml.
     @PersistenceContext(unitName = "my_persistence_unit")
     private EntityManager em;
 
+    /** Tells AbstractFacade that this facade works with Bouncer objects. */
     public BouncerFacadeREST() {
         super(Bouncer.class);
     }
 
+    /** Gives AbstractFacade the injected EntityManager. */
     @Override
     protected EntityManager getEntityManager() {
         return em;
@@ -131,7 +153,7 @@ public class BouncerFacadeREST extends AbstractFacade<Bouncer> {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
 
-        // bad request 40o
+        // Body id differs from URL id: 400 Bad Request
         if (entity.getId() != null && !entity.getId().equals(id)) {
             throw new BadRequestException("The id in the body must match the id in the URL");
         }
