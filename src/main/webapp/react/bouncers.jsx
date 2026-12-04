@@ -14,7 +14,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 
 // Same origin as this page: /bouncer-ayham/resources/...
-const BOUNCERS_URL = "../resources/bouncer";
+const BOUNCERS_URL = "../resources/cst8218.alma0260.bouncergame.entity.bouncer";
 const FRAME = 500; // Bouncer.FRAME_WIDTH and FRAME_HEIGHT on the server
 
 /** Builds the headers for a protected request (Week 12, "Calling a Protected REST API"). */
