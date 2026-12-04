@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--
+  React page for the Bouncers (Assignment 2, Weeks 11 and 12).
+  It is served by the SAME GlassFish app as the REST API (same origin,
+  no CORS problem). The page itself is public; the data is not: the user
+  types a user name and password, and every request sends them in the
+  Authorization header (Basic). Only APIGroup and AdmGroup get 200.
+
+  How the browser runs it (Week 11, "How the Browser Loads React Code"):
+   1. the import map tells the browser where "react" and "react-dom/client" are
+   2. Babel turns the JSX in bouncers.jsx into normal JavaScript
+   3. bouncers.jsx calls root.render(<BouncerPage />) into <div id="root">
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bouncers - React</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; margin-bottom: 12px; }
+        th, td { border: 1px solid #999; padding: 4px 10px; text-align: right; }
+        canvas { border: 2px solid #333; background: #f4f8ff; }
+        .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+        .error { color: #b00020; }
+        label { display: inline-block; width: 70px; }
+        fieldset { margin-bottom: 12px; }
+    </style>
+    <script type="importmap">
+        {
+          "imports": {
+            "react": "https://esm.sh/react@19.1.0",
+            "react-dom/client": "https://esm.sh/react-dom@19.1.0/client"
+          }
+        }
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" data-type="module" data-presets="react" src="bouncers.jsx"></script>
+</body>
+</html>
