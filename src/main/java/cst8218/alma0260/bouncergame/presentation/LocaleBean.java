@@ -7,7 +7,7 @@
    /**
 packages being used 
      */
-package cst8218.patl0004.bouncer.presentation;
+package cst8218.alma0260.bouncergame.presentation;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
